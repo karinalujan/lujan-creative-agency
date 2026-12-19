@@ -18,7 +18,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:1pc}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:1rem;line-height:1.75;-webkit-text-size-adjust:100%}
-.wrap{max-width:75pc;margin:0 auto;padding-left:1.25pc;padding-right:1.25pc}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .prose{max-width:65ch}
 .display{font-family:"Geist Pixel","Geist Mono",ui-monospace,monospace;font-weight:400}
 header{padding:2.5pc 0}
@@ -64,9 +64,9 @@ li{margin-bottom:.5pc}
   margin:0;padding:env(safe-area-inset-top,0) 0 0;width:auto;height:auto}
 .lj-nav *,.lj-nav *::before,.lj-nav *::after{box-sizing:inherit;margin:0;padding:0}
 .lj-nav *{font-size:inherit;font-family:inherit;font-weight:inherit;color:inherit;line-height:inherit;letter-spacing:inherit;text-transform:none;text-decoration:none;background:transparent;border:0;list-style:none;width:auto;height:auto;float:none;box-shadow:none;min-width:0}
-.lj-nav .lj-in{max-width:75pc;margin:0 auto;padding:1.25pc 1.25pc 1pc;display:flex;flex-wrap:wrap;align-items:center;gap:0.75pc 1.75pc}
+.lj-nav .lj-in{max-width:1240px;margin:0 auto;padding:1.25pc;display:flex;flex-wrap:wrap;align-items:center;gap:0.75pc 1.75pc}
 .lj-nav a,.lj-nav button{color:var(--lj-ink);font:inherit;text-decoration:none;background:none;border:0;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.lj-nav .lj-mark{font-family:"Geist Pixel","Geist Mono",ui-monospace,monospace;font-size:36px;letter-spacing:.04em;line-height:1;margin-right:auto;display:inline-flex;align-items:center;min-height:44px}
+.lj-nav .lj-mark{font-family:"Geist Pixel","Pixelify Sans","Courier New",monospace;font-size:36px;font-weight:700;letter-spacing:normal;line-height:1;font-synthesis:none;margin-right:auto;display:inline-flex;align-items:center;min-height:44px}
 .lj-nav .lj-links{display:flex;flex-wrap:wrap;align-items:center;gap:0.25pc 1.5pc;list-style:none}
 .lj-nav .lj-links>li{position:relative;list-style:none}
 .lj-nav .lj-link{display:inline-flex;align-items:center;gap:0.5pc;min-height:44px;padding:0 0;background-image:none;position:relative}
@@ -89,8 +89,8 @@ li{margin-bottom:.5pc}
 .lj-skip:hover{color:#121212}
 .lj-skip:focus{top:calc(env(safe-area-inset-top,0px) + 10px)}
 @media (max-width:560px){
-  .lj-nav .lj-in{padding:1pc 1pc 0.75pc}
-  .lj-nav .lj-mark{font-size:30px;flex-basis:100%}
+  .lj-nav .lj-in{padding:1.25pc 1.25pc 0.75pc}
+  .lj-nav .lj-mark{font-size:28px;flex-basis:100%}
   .lj-nav .lj-links{gap:0 1pc;width:100%}
   .lj-nav .lj-cta{padding:0 0.75pc}
   .lj-nav .lj-links{position:relative}

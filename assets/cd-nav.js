@@ -14,26 +14,22 @@
   })();
   var ROOT = new URL('../', scriptUrl);
 
-  var TRACKS = [
-    { title: 'Home', tag: 'Index', href: './' },
-    { title: 'Lujan Americas', tag: 'Lineage', href: 'lujan-design-package%283%29/lujan-americas.html' },
-    { title: 'Lujanesism', tag: 'Philosophy', href: 'lujan-design-package%283%29/lujanesism.html' },
-    { title: 'Research', tag: 'Research', href: 'research/' },
-    { title: 'Mapping Inner Experience', tag: 'Research', href: 'research/mapping-inner-experience/' },
-    { title: 'Color Grading Game', tag: 'Play', href: 'color-grading-game/' },
-    { title: 'Dark UX Patterns Web Audit', tag: 'Audit', href: 'dark-ux-patterns-web-audit/' },
-    { title: 'The Printable Web', tag: 'Project', href: 'LCA_Deploy_Ready/lca-web-architecture/' },
-    { title: 'Printable Web print edition', tag: 'Print', href: 'lujan-design-package%283%29/lca-printable-web.html' },
-    { title: 'Lujan TV OS', tag: 'Interface', href: 'lujan-design-package%283%29/lujan-tv-os.html' },
-    { title: 'Removed Post Log', tag: 'Log', href: 'logs.html' },
-    { title: 'Pollinator Meadow', tag: 'Garden', href: 'pollinators.html' },
-    { title: 'The Iconic Playlist', tag: 'Audio', href: 'playlist.html' },
-    { title: 'Book & Pay', tag: 'Checkout', href: 'checkout.html' },
-    { title: 'Heritage Blueprint', tag: 'Guide', href: 'heritage-blueprint.html' },
-    { title: 'Garden Gate', tag: 'App', href: 'garden-gate/' },
-    { title: 'Motion Kit', tag: 'Kit', href: 'motion-kit/' },
-    { title: 'Inquire', tag: 'Start', href: 'inquire/' }
+  var MENU = [
+    { title: 'Home', href: './' },
+    { section: 'Design', items: [
+      { title: 'The Printable Web', href: 'LCA_Deploy_Ready/lca-web-architecture/' },
+      { title: 'Lujan TV OS', href: 'lujan-design-package%283%29/lujan-tv-os.html' },
+      { title: 'Motion Kit', href: 'motion-kit/' },
+      { title: 'Lujanesism', href: 'lujan-design-package%283%29/lujanesism.html' }
+    ] },
+    { section: 'Cool Stuff', items: [
+      { title: 'Color Grading Game', href: 'color-grading-game/' },
+      { title: 'Pollinator Meadow', href: 'pollinators.html' },
+      { title: 'Lujan Américas', href: 'lujan-design-package%283%29/lujan-americas.html' },
+      { title: '2026 IRL', href: 'playlist.html' }
+    ] }
   ];
+  var INQUIRE = { title: 'Inquire', href: 'inquire/' };
 
   var CSS = [
     '.ljcd-fab,.ljcd-root *{box-sizing:border-box}',
@@ -63,15 +59,18 @@
     '.ljcd-wave rect{fill:currentColor}',
     '.ljcd-wave .ljcd-played{color:var(--lcs-accent-2,#fc8dc1)}',
     '.ljcd-list{margin:0;padding:0;list-style:none;border-top:1px solid #454545}',
-    '.ljcd-list li{margin:0;border-bottom:1px solid #2e2e2e}',
+    '.ljcd-list>li{margin:0;border-bottom:1px solid #2e2e2e}',
+    '.ljcd-group-title{margin:0;padding:.7rem .75rem .45rem;color:var(--lcs-accent-2,#fc8dc1);font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase}',
+    '.ljcd-sublist{margin:0;padding:0;list-style:none;border-top:1px solid #454545}',
+    '.ljcd-sublist li{margin:0;border-bottom:1px solid #2e2e2e}',
     '.ljcd-track{display:flex;align-items:center;gap:1rem;min-height:48px;padding:.5rem .75rem;color:#fefefe;text-decoration:none}',
     '.ljcd-track:hover{background:#1e1e1e}',
     '.ljcd-num{flex:none;width:2.2ch;color:#bdbdbd;font-variant-numeric:tabular-nums}',
     '.ljcd-name{flex:1;min-width:0;overflow-wrap:anywhere}',
-    '.ljcd-tag{flex:none;margin-left:auto;padding:.1rem .45rem;border:1px solid #666;color:#bdbdbd;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:right}',
     '.ljcd-track[aria-current="page"]{background:#1e1e1e;box-shadow:inset 4px 0 0 var(--lcs-accent,#dd0070)}',
     '.ljcd-track[aria-current="page"] .ljcd-num,.ljcd-track[aria-current="page"] .ljcd-name{color:var(--lcs-accent-2,#fc8dc1)}',
-    '.ljcd-track[aria-current="page"] .ljcd-tag{border-color:var(--lcs-accent-2,#fc8dc1);color:var(--lcs-accent-2,#fc8dc1)}',
+    '.ljcd-inquire{display:flex;align-items:center;width:fit-content;min-height:48px;margin:1rem 0 0 auto;padding:.5rem 1rem;border:1px solid #fefefe;background:#1e1e1e;color:#fefefe;text-decoration:none}',
+    '.ljcd-inquire:hover{background:#fefefe;color:#111}',
     '.ljcd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
     '@keyframes ljcd-spin{to{transform:rotate(360deg)}}',
     '@media (max-width:720px){.ljcd-panel{grid-template-columns:minmax(0,1fr)}.ljcd-big{width:min(60vw,14rem)}}',
@@ -82,7 +81,7 @@
   function norm(pathname) {
     var p;
     try { p = decodeURIComponent(pathname); } catch (e) { p = pathname; }
-    // GitHub Pages serves /logs for logs.html and /folder for /folder/, so compare without those differences
+    // GitHub Pages may omit .html or trailing slashes, so compare normalized paths
     p = p.replace(/index\.html$/, '').replace(/\.html$/, '');
     return p.length > 1 ? p.replace(/\/$/, '') : p;
   }
@@ -107,15 +106,24 @@
     document.head.appendChild(style);
 
     var here = norm(location.pathname);
-    var current = null;
-    var items = TRACKS.map(function (t, i) {
+    var current = null, trackNumber = 0, groupNumber = 0;
+    var inquireUrl = new URL(INQUIRE.href, ROOT);
+    var isInquire = norm(inquireUrl.pathname) === here;
+    if (isInquire) current = INQUIRE;
+    function trackHtml(t) {
+      var i = trackNumber++;
       var url = new URL(t.href, ROOT);
       var isHere = norm(url.pathname) === here;
       if (isHere) current = t;
       return '<li><a class="ljcd-track" href="' + url.href + '"' + (isHere ? ' aria-current="page"' : '') + '>' +
         '<span class="ljcd-num" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
-        '<span class="ljcd-name">' + esc(t.title) + '</span>' +
-        '<span class="ljcd-tag">' + t.tag + '</span></a></li>';
+        '<span class="ljcd-name">' + esc(t.title) + '</span></a></li>';
+    }
+    var items = MENU.map(function (entry) {
+      if (!entry.section) return trackHtml(entry);
+      var id = 'ljcd-group-' + (groupNumber++);
+      return '<li class="ljcd-group"><h3 class="ljcd-group-title" id="' + id + '">' + esc(entry.section) + '</h3>' +
+        '<ol class="ljcd-sublist" aria-labelledby="' + id + '">' + entry.items.map(trackHtml).join('') + '</ol></li>';
     }).join('');
 
     var fab = document.createElement('button');
@@ -142,7 +150,9 @@
       '<h2 class="ljcd-title" id="ljcd-title">' + esc(current ? current.title : 'Lujan Creative Agency') + '</h2>' +
       wave() +
       '</div>' +
-      '<nav aria-label="Site"><ol class="ljcd-list">' + items + '</ol></nav>' +
+      '<nav aria-label="Site"><ol class="ljcd-list">' + items + '</ol>' +
+      '<a class="ljcd-inquire" href="' + inquireUrl.href + '"' + (isInquire ? ' aria-current="page"' : '') + '>' +
+      '<span>' + esc(INQUIRE.title) + '</span></a></nav>' +
       '</div>';
 
     document.body.appendChild(fab);

@@ -66,14 +66,15 @@ body{margin:0;color:var(--e-ink);font-family:var(--e-mono)}
 .lcs-err *{box-sizing:border-box}
 .lcs-err a{color:inherit}
 .lcs-err__top{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-bottom:1px solid #2C2C2C;
-  padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 18px max(20px,env(safe-area-inset-left,0px))}
-.lcs-err__logo{display:inline-block;padding-block:6px;margin-block:-6px;font:700 32px/1 var(--e-display);text-decoration:none}
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px),calc((100% - 1240px)/2 + 20px)) 20px max(20px,env(safe-area-inset-left,0px),calc((100% - 1240px)/2 + 20px))}
+.lcs-err__logo{display:inline-flex;align-items:center;min-height:44px;padding:0;margin:0;font:700 36px/1 "Geist Pixel","Pixelify Sans","Courier New",monospace;letter-spacing:normal;font-synthesis:none;text-decoration:none}
 .lcs-err__nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
 .lcs-err__nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;padding:.5em 0;border-bottom:2px solid transparent}
 .lcs-err__nav a:hover{border-bottom-color:var(--e-rosa)}
-.lcs-err__main{flex:1;display:grid;align-items:center;gap:clamp(32px,6vw,72px);width:100%;max-width:1180px;margin:0 auto;
+.lcs-err__main{flex:1;display:grid;align-items:center;gap:clamp(32px,6vw,72px);width:100%;max-width:1240px;margin:0 auto;
   padding:clamp(40px,8vw,96px) max(20px,env(safe-area-inset-right,0px)) clamp(40px,8vw,96px) max(20px,env(safe-area-inset-left,0px));grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){.lcs-err__main{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+@media (max-width:480px){.lcs-err__logo{font-size:28px}}
 .lcs-err__code{display:block;font:700 clamp(84px,17vw,200px)/.9 var(--e-display);color:var(--e-ink);margin:0 0 18px;letter-spacing:-.02em}
 .lcs-err__code span{color:var(--e-rosa)}
 .lcs-err__eyebrow{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#A9A9A9;margin-bottom:14px}
@@ -99,7 +100,7 @@ body{margin:0;color:var(--e-ink);font-family:var(--e-mono)}
 .lcs-err__road{stroke:var(--e-ink);stroke-width:3;stroke-dasharray:18 14;animation:lcs-err-road .6s linear infinite}
 .lcs-err__label{fill:var(--e-ink);opacity:.7;font-family:var(--e-mono);font-size:12px;letter-spacing:.16em}
 .lcs-err__foot{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;border-top:1px solid #2C2C2C;font-size:14px;color:#A9A9A9;
-  padding:22px max(20px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+  padding:22px max(20px,env(safe-area-inset-right,0px),calc((100% - 1240px)/2 + 20px)) calc(22px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px),calc((100% - 1240px)/2 + 20px))}
 .lcs-err__clock{color:var(--e-ink,#fff);font-variant-numeric:tabular-nums}
 .lcs-err__foot a{color:var(--e-ink,#fff);text-decoration:none;padding:.4em 0;border-bottom:2px solid transparent}
 .lcs-err__foot a:hover{border-bottom-color:var(--e-rosa,#E4007C)}
@@ -149,11 +150,10 @@ html[data-lcs-theme="tulipan"]{--lcs-paper:#170D10;--lcs-accent:#E3243F;--lcs-ac
     <nav class="lcs-err__nav" aria-label="Main"><a href="/#about">About</a><div class="lcs-menu"><button class="lcs-menu__btn" type="button" aria-expanded="false" aria-controls="lcs-work-menu">Work<svg class="lcs-menu__caret" viewBox="0 0 5 3" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h5v1H0zM1 1h3v1H1zM2 2h1v1H2z"/></svg></button><ul class="lcs-menu__list" id="lcs-work-menu" hidden>
           <li><a href="/#work">Case studies</a></li>
           <li><a href="/color-grading-game/">Color Grading Game<small>Example</small></a></li>
-          <li><a href="/dark-ux-patterns-web-audit/">Dark UX Patterns Web Audit<small>Example</small></a></li>
           <li><a href="/lujan-design-package%283%29/lujan-americas.html">Lujan Américas<small>Lineage</small></a></li>
           <li><a href="/lujan-design-package%283%29/lujanesism.html">Lujanesism<small>Philosophy</small></a></li>
           <li><a href="/#lab">The lab<small>All pages</small></a></li>
-        </ul></div><a href="/research/">Research</a><a href="/inquire/">Inquire</a></nav>
+        </ul></div><a href="/#lab">The Lab</a><a href="/inquire/">Inquire</a></nav>
   </header>
 <script>
 (function(){
