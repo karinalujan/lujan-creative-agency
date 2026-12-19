@@ -44,9 +44,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--lcs-paper);border-bottom:1px solid transparent;transition:border-color .2s}
 .header.is-scrolled{border-bottom-color:var(--line)}
 .header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding-block:20px}
-.header .lcs-glitch{font-size:clamp(34px,4vw,48px)}
+.header .lcs-glitch{display:inline-flex;align-items:center;min-height:44px;margin-block:0;padding-block:0;font-family:"Geist Pixel","Pixelify Sans","Courier New",monospace;font-size:36px;font-weight:700;letter-spacing:normal;line-height:1;font-synthesis:none}
 .header .lcs-nav{font-size:15px}
-@media (max-width:480px){.header .lcs-nav{font-size:14px;gap:.9em}}
+@media (max-width:480px){.header .lcs-glitch{font-size:28px}.header .lcs-nav{font-size:14px;gap:.9em}}
 @media (max-width:340px){.header .lcs-nav{font-size:13px;gap:.7em}}
 
 

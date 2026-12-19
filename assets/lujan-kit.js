@@ -295,3 +295,29 @@
   set(cur,false);
   document.querySelectorAll('.lcs-themes button').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-theme'),true);});});
 })();
+/* Featured work carousels: arrow controls advance one card at a time. */
+(function(){
+  document.querySelectorAll('[data-carousel-controls]').forEach(function(group){
+    var carousel=document.getElementById(group.getAttribute('data-carousel-controls'));
+    if(!carousel)return;
+    var buttons=[].slice.call(group.querySelectorAll('button[data-scroll]'));
+    function update(){
+      var max=carousel.scrollWidth-carousel.clientWidth;
+      buttons.forEach(function(button){
+        var direction=Number(button.getAttribute('data-scroll'));
+        button.disabled=max<=1||(direction<0?carousel.scrollLeft<=1:carousel.scrollLeft>=max-1);
+      });
+    }
+    group.addEventListener('click',function(e){
+      var button=e.target.closest('button[data-scroll]');
+      if(!button||button.disabled)return;
+      var card=carousel.querySelector('.work-card');
+      var gap=parseFloat(getComputedStyle(carousel).columnGap)||0;
+      var distance=card?card.getBoundingClientRect().width+gap:carousel.clientWidth*.8;
+      carousel.scrollBy({left:Number(button.getAttribute('data-scroll'))*distance,behavior:'auto'});
+    });
+    carousel.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    update();
+  });
+})();

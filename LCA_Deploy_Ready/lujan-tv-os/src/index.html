@@ -24,13 +24,14 @@
 html,body{width:100%;min-height:100%;background:var(--lj-bg);color:var(--lj-ink);
   font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:16px;line-height:1.5;overflow-x:hidden}
 #tv-bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
-.tv-shell{position:relative;z-index:1;max-width:75pc;margin:0 auto;padding:2pc 2pc 2.5pc;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;gap:1.5pc}
-@media (max-width:640px){.tv-shell{padding:1.25pc 1pc 1.5pc}}
+.tv-shell{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:1.25pc 1.25pc 2.5pc;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;gap:1.5pc}
+@media (max-width:640px){.tv-shell{padding:1.25pc 1.25pc 1.5pc}}
 
 /* Top Bar */
 .tv-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1pc;padding-bottom:1pc;border-bottom:3px dashed var(--lj-mag)}
 .tv-brand{display:flex;align-items:baseline;gap:1pc;flex-wrap:wrap}
-.tv-mark{font-family:"Geist Pixel","Geist Mono",ui-monospace,monospace;font-size:2.5rem;letter-spacing:.04em;line-height:1;color:var(--lj-ink);text-decoration:none}
+.tv-mark{display:inline-flex;align-items:center;min-height:44px;padding:0;margin:0;font-family:"Geist Pixel","Pixelify Sans","Courier New",monospace;font-size:36px;font-weight:700;letter-spacing:normal;line-height:1;font-synthesis:none;color:var(--lj-ink);text-decoration:none}
+@media (max-width:480px){.tv-mark{font-size:28px}}
 .tv-sub{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lj-pink)}
 .tv-status{display:flex;flex-wrap:wrap;align-items:center;gap:.75pc 1.25pc}
 .tv-clock{font-family:"Geist Pixel","Geist Mono",ui-monospace,monospace;font-size:1.75rem;line-height:1;color:var(--lj-ink)}
@@ -148,11 +149,10 @@ html,body{width:100%;min-height:100%;background:var(--lj-bg);color:var(--lj-ink)
     {id:'lujan-home', cat:'agency', tag:'01 / Agency Core', name:'lujan.design', desc:'Lujan Creative Agency LLC portfolio, case studies, and accessibility consulting in Garland, TX.', url:'https://www.lujan.design/', color:'var(--lj-mag)'},
     {id:'signal-ntx', cat:'agency', tag:'02 / Ecosystem', name:'Signal NTX', desc:'Mapping North Texas art, creative technology, and grassroots cultural events.', url:'https://signalntx.com', color:'var(--lj-pink)'},
     {id:'groundd', cat:'agency', tag:'03 / Community', name:'Ground’d NTX', desc:'Fast micro-grants, mentorship, and community newsletter for emerging North Texas creatives (grounddntx).', url:'https://grounddart.webflow.io', color:'var(--lj-silver)'},
-    {id:'lujan-americas', cat:'research', tag:'04 / Lineage & Genome', name:'Luján Américas', desc:'One name, two continents, five centuries: interactive cultural route and ancient DNA field.', url:'https://www.lujan.design/research', color:'var(--lj-mag)'},
-    {id:'printable-web', cat:'research', tag:'05 / Open Standards', name:'The Printable Web', desc:'Why semantic HTML and @media print CSS replace proprietary PDF lock-in for ADA compliance.', url:'https://www.lujan.design/research', color:'var(--lj-pink)'},
-    {id:'removed-logs', cat:'research', tag:'06 / Public Audit', name:'Removed Post Log', desc:'Verifiable public CSV/JSON log of platform moderation events with screenshot receipts.', url:'https://www.lujan.design/logs', color:'var(--lj-silver)'},
-    {id:'iconic-spotify', cat:'ambient', tag:'07 / Soundtrack', name:'Iconic Mix CD', desc:'Karina’s iconic Spotify playlist with synchronized spinning disc controller.', url:'https://open.spotify.com/playlist/1BR1LJ3XxEn6tOVbBRPZHF', color:'var(--lj-mag)'},
-    {id:'pollinator-meadow', cat:'ambient', tag:'08 / Generative Art', name:'Texas Pollinators', desc:'Procedural pixel meadow of Texas bluebonnets, Indian paintbrush, monarchs, and hummingbirds.', url:'https://www.lujan.design/#about', color:'var(--lj-pink)'}
+    {id:'lujan-americas', cat:'research', tag:'04 / Lineage & Genome', name:'Luján Américas', desc:'One name, two continents, five centuries: interactive cultural route and ancient DNA field.', url:'https://www.lujan.design/lujan-design-package%283%29/lujan-americas.html', color:'var(--lj-mag)'},
+    {id:'printable-web', cat:'research', tag:'05 / Open Standards', name:'The Printable Web', desc:'Why semantic HTML and @media print CSS replace proprietary PDF lock-in for ADA compliance.', url:'https://www.lujan.design/LCA_Deploy_Ready/lca-web-architecture/', color:'var(--lj-pink)'},
+    {id:'iconic-tidal', cat:'ambient', tag:'06 / Soundtrack', name:'2026 IRL', desc:'Listen to the 2026 IRL playlist on TIDAL.', url:'https://tidal.com/playlist/d313bed1-5b61-4ba2-a6b3-f3950b018e8c', color:'var(--lj-mag)'},
+    {id:'pollinator-meadow', cat:'ambient', tag:'07 / Generative Art', name:'Texas Pollinators', desc:'Procedural pixel meadow of Texas bluebonnets, Indian paintbrush, monarchs, and hummingbirds.', url:'https://www.lujan.design/#about', color:'var(--lj-pink)'}
   ];
 
   var grid = document.getElementById('tileGrid');

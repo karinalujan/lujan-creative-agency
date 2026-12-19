@@ -8,9 +8,9 @@
   margin:0;padding:env(safe-area-inset-top,0) 0 0;width:auto;height:auto}
 .lj-nav *,.lj-nav *::before,.lj-nav *::after{box-sizing:inherit;margin:0;padding:0}
 .lj-nav *{font-size:inherit;font-family:inherit;font-weight:inherit;color:inherit;line-height:inherit;letter-spacing:inherit;text-transform:none;text-decoration:none;background:transparent;border:0;list-style:none;width:auto;height:auto;float:none;box-shadow:none;min-width:0}
-.lj-nav .lj-in{max-width:75pc;margin:0 auto;padding:1.25pc 1.25pc 1pc;display:flex;flex-wrap:wrap;align-items:center;gap:0.75pc 1.75pc}
+.lj-nav .lj-in{max-width:1240px;margin:0 auto;padding:1.25pc;display:flex;flex-wrap:wrap;align-items:center;gap:0.75pc 1.75pc}
 .lj-nav a,.lj-nav button{color:var(--lj-ink);font:inherit;text-decoration:none;background:none;border:0;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.lj-nav .lj-mark{font-family:"Geist Pixel","Geist Mono",ui-monospace,monospace;font-size:36px;letter-spacing:.04em;line-height:1;margin-right:auto;display:inline-flex;align-items:center;min-height:44px}
+.lj-nav .lj-mark{font-family:"Geist Pixel","Pixelify Sans","Courier New",monospace;font-size:36px;font-weight:700;letter-spacing:normal;line-height:1;font-synthesis:none;margin-right:auto;display:inline-flex;align-items:center;min-height:44px}
 .lj-nav .lj-links{display:flex;flex-wrap:wrap;align-items:center;gap:0.25pc 1.5pc;list-style:none}
 .lj-nav .lj-links>li{position:relative;list-style:none}
 .lj-nav .lj-link{display:inline-flex;align-items:center;gap:0.5pc;min-height:44px;padding:0 0;background-image:none;position:relative}
@@ -33,8 +33,8 @@
 .lj-skip:hover{color:#121212}
 .lj-skip:focus{top:calc(env(safe-area-inset-top,0px) + 10px)}
 @media (max-width:560px){
-  .lj-nav .lj-in{padding:1pc 1pc 0.75pc}
-  .lj-nav .lj-mark{font-size:30px;flex-basis:100%}
+  .lj-nav .lj-in{padding:1.25pc 1.25pc 0.75pc}
+  .lj-nav .lj-mark{font-size:28px;flex-basis:100%}
   .lj-nav .lj-links{gap:0 1pc;width:100%;position:relative}
   .lj-nav .lj-cta{padding:0 0.75pc}
   .lj-nav .lj-links>li{position:static}
@@ -54,12 +54,11 @@
         <ul class="lj-menu" hidden>
           <li><a href="https://www.lujan.design/#work">Case studies</a></li>
           <li><a href="https://www.lujan.design/#work">Color Grading Game <span class="lj-tag">Example</span></a></li>
-          <li><a href="https://www.lujan.design/#work">Dark UX Patterns Web Audit <span class="lj-tag">Example</span></a></li>
           <li><a href="https://signalntx.com" target="_blank" rel="noopener">Signal NTX <span class="lj-tag">Art × Tech</span></a></li>
           <li><a href="https://grounddart.webflow.io" target="_blank" rel="noopener">Ground’d NTX <span class="lj-tag">Grants</span></a></li>
         </ul>
       </li>
-      <li><a class="lj-link" href="https://www.lujan.design/research">Research</a></li>
+      <li><a class="lj-link" href="https://www.lujan.design/#lab">The Lab</a></li>
       <li><a class="lj-cta" href="https://www.lujan.design/inquire">Inquire
         <svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M10 0h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2h-2v-2h2v-2h2V8H0V6h14V4h-2V2h-2z"/></svg></a></li>
     </ul>

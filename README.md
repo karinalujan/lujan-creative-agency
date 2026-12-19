@@ -25,25 +25,19 @@ The repository is organized as follows:
 ├── assets/lujan-kit.css               # Shared motion-kit skin: tokens, header, footer, color themes, effects
 ├── assets/lujan-kit.js                # Shared effects + theme switcher (every effect honors reduced motion)
 ├── assets/cd-nav.js                   # Spinning-CD site menu (self-injecting, loaded on every page)
-├── assets/intake-static.js            # Hands the client intake off to the visitor's email app (no server needed)
 ├── assets/favicon.svg                 # Site icon
-├── inquire/                           # Client intake form
-├── research/                          # Research index, plus research/mapping-inner-experience/
+├── inquire/                           # Upwork project inquiry
 ├── color-grading-game/                # Color Grading Game
-├── dark-ux-patterns-web-audit/        # Dark UX Patterns Web Audit working paper
 ├── motion-kit/                        # Every effect previewed, with copy-paste embeds
 ├── 404.html                           # Custom not-found page (GitHub Pages serves it automatically)
 ├── cloudflare/                        # Optional Worker for branded 5xx pages (not used by Pages itself)
-├── logs.html                          # Removed Post Log
 ├── pollinators.html                   # Pollinator Meadow
-├── playlist.html                      # The Iconic Playlist
-├── checkout.html                      # Book & Pay (Square)
-├── heritage-blueprint.html            # Heritage Blueprint (with JSON-LD)
-├── garden-gate/                       # Garden Gate PWA (own service worker, scoped to this folder)
+├── playlist.html                      # 2026 IRL TIDAL playlist
+├── .archive/garden-gate/              # Archived source; excluded from the published Pages artifact
 ├── CNAME                              # Custom domain for GitHub Pages
 ├── .github/workflows/pages.yml        # Publishes the site on pushes to main
-├── LCA_Deploy_Ready/                  # Printable Web and Lujan TV OS projects
-├── lujan-design-package(3)/           # Lujan Américas, Lujan TV OS, Printable Web print edition, embeds
+├── LCA_Deploy_Ready/                  # Canonical Printable Web page and Lujan TV OS projects
+├── lujan-design-package(3)/           # Lujan Américas, Lujan TV OS, TIDAL embed, and other embeds
 └── README.md
 ```
 
@@ -57,11 +51,8 @@ styles and keep the default colors.
 Every animated effect (pixel field, dissolve, typing cursor, glitch wordmark, ribbon, I-35 arrow board)
 holds still when the visitor has `prefers-reduced-motion` set. The `motion-kit/` page previews all of them.
 
-## Client intake
-GitHub Pages can't receive form posts. `inquire/` validates the form in the browser, then opens the
-visitor's email app with their answers filled in (to `hello@karinalujan.design`) and shows the same text
-on the page to copy. To receive submissions directly instead, point the form's `action` at a form service
-and remove `assets/intake-static.js` from `inquire/index.html`.
+## Project inquiries
+New project inquiries are handled through Upwork. The `inquire/` page links directly to Karina's profile.
 
 ## Local Development
 If you want to download this project and run it locally on your computer:

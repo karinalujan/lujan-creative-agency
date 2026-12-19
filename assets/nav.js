@@ -16,33 +16,17 @@
   var DESIGN = 'lujan-design-package%283%29/';
 
   var MENU = [
-    { field: 'Art', items: [
-      { t: 'Color Grading Game', h: 'color-grading-game/' },
-      { t: 'Motion Kit', h: 'motion-kit/' },
-      { t: 'Lujan Américas', h: DESIGN + 'lujan-americas.html' },
-      { t: 'Lujanesism', h: DESIGN + 'lujanesism.html' },
-      { t: 'The Iconic Playlist', h: 'playlist.html' }
-    ] },
-    { field: 'Science', items: [
-      { sub: 'Botany' },
-      { t: 'Pollinator Meadow', h: 'pollinators.html' },
-      { t: 'Garden Gate', h: 'garden-gate/' },
-      { sub: 'Mind' },
-      { t: 'Research', h: 'research/' },
-      { t: 'Mapping Inner Experience', h: 'research/mapping-inner-experience/' }
-    ] },
-    { field: 'Code', items: [
+    { field: 'Design', items: [
       { t: 'The Printable Web', h: 'LCA_Deploy_Ready/lca-web-architecture/' },
-      { t: 'Printable Web print edition', h: DESIGN + 'lca-printable-web.html' },
       { t: 'Lujan TV OS', h: DESIGN + 'lujan-tv-os.html' },
-      { t: 'Removed Post Log', h: 'logs.html' },
-      { t: 'Heritage Blueprint', h: 'heritage-blueprint.html' }
+      { t: 'Motion Kit', h: 'motion-kit/' },
+      { t: 'Lujanesism', h: DESIGN + 'lujanesism.html' }
     ] },
-    { field: 'AI', items: [
-      { t: 'Dark UX Patterns Web Audit', h: 'dark-ux-patterns-web-audit/' }
-    ] },
-    { field: 'Business', items: [
-      { t: 'Book & Pay', h: 'checkout.html' }
+    { field: 'Cool Stuff', items: [
+      { t: 'Color Grading Game', h: 'color-grading-game/' },
+      { t: 'Pollinator Meadow', h: 'pollinators.html' },
+      { t: 'Lujan Américas', h: DESIGN + 'lujan-americas.html' },
+      { t: '2026 IRL · TIDAL', h: 'playlist.html' }
     ] }
   ];
 
@@ -107,10 +91,11 @@
     '.ljn-list a{display:flex;align-items:center;min-height:44px;padding:6px 16px;color:var(--lcs-ink,#fff);text-decoration:none}',
     '.ljn-list a:hover,.ljn-list a:focus-visible{background:var(--lcs-ink,#fff);color:var(--lcs-paper,#111)}',
     '.ljn-list a[aria-current="page"]{box-shadow:inset 4px 0 0 var(--lcs-accent,#E4007C)}',
-    '.ljn-nav--bar{position:relative;z-index:50;max-width:75pc;margin:0 auto;padding:1.25pc 1.25pc 1pc;gap:.5pc 1.5em}',
-    '.ljn-logo{display:inline-flex;align-items:center;min-height:44px;color:var(--lcs-ink,#fff);text-decoration:none;font-family:var(--lcs-display,"Geist Pixel"),"Geist Mono",ui-monospace,monospace;font-size:36px;letter-spacing:.04em;line-height:1;margin-right:auto}',
+    '.ljn-nav--bar{box-sizing:border-box;position:relative;z-index:50;max-width:1240px;margin:0 auto;padding:1.25pc;gap:.5pc 1.5em}',
+    '.ljn-logo{display:inline-flex;align-items:center;min-height:44px;margin-block:0;padding-block:0;margin-right:auto;color:var(--lcs-ink,#fff);text-decoration:none;font-family:"Geist Pixel","Pixelify Sans","Courier New",monospace;font-size:36px;font-weight:700;letter-spacing:normal;line-height:1;font-synthesis:none}',
+    '.header .lcs-glitch,.lcs-err__logo,.tv-mark,.site__nav .lcs-glitch,.lj-nav .lj-mark{display:inline-flex;align-items:center;min-height:44px;margin-block:0;padding-block:0;font-family:"Geist Pixel","Pixelify Sans","Courier New",monospace;font-size:36px;font-weight:700;letter-spacing:normal;line-height:1;font-synthesis:none}',
     '.ljn-logo:focus-visible{outline:2px solid var(--lcs-accent,#E4007C);outline-offset:4px}',
-    '@media (max-width:480px){.ljn-logo{font-size:28px}.ljn-nav--bar{padding:1pc}}',
+    '@media (max-width:480px){.ljn-logo,.header .lcs-glitch,.lcs-err__logo,.tv-mark,.site__nav .lcs-glitch,.lj-nav .lj-mark{font-size:28px}.ljn-nav--bar{padding:1.25pc}}',
     '@media print{.ljn-nav{display:none!important}}',
     '@media (max-width:480px){.ljn-nav{font-size:14px;gap:.9em}}',
     '@media (max-width:640px){.ljn-menu{position:static}.ljn-list{top:auto;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));width:auto;max-width:none;margin-top:6px}}',

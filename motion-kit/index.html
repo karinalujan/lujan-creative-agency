@@ -28,9 +28,9 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.65 var(--lcs-mono);
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 72px}
-.wrap{max-width:1240px;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 var(--lcs-mono);
+  padding-block:0 72px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--lcs-display);font-weight:700;margin:0;line-height:1.02;text-wrap:balance}
 a{color:var(--fg)}
 :focus-visible{outline:2px solid var(--lcs-accent);outline-offset:3px}
@@ -42,7 +42,8 @@ a{color:var(--fg)}
 #hero-field{position:absolute;inset:0}
 .site>*:not(#hero-field){position:relative;z-index:1}
 .site__nav{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 36px}
-.site__nav .lcs-glitch{font-size:clamp(34px,4.4vw,52px)}
+.site__nav .lcs-glitch{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;font-family:"Geist Pixel","Pixelify Sans","Courier New",monospace;font-size:36px;font-weight:700;letter-spacing:normal;line-height:1;font-synthesis:none}
+@media (max-width:480px){.site__nav .lcs-glitch{font-size:28px}}
 .site__links{display:flex;gap:28px;flex-wrap:wrap;font-size:16px}
 .site__body{display:grid;gap:clamp(24px,4vw,48px)}
 .site__body .lcs-dissolve{font-size:clamp(34px,6.6vw,88px);margin:0;max-width:16ch}
@@ -122,10 +123,11 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
     <header class="site__nav">
       <span id="hero-logo"></span>
       <nav class="site__links" aria-label="Preview navigation">
-        <a class="lcs-pxlink" href="#about">About</a>
-        <a class="lcs-pxlink" href="#work">Work</a>
-        <a class="lcs-pxlink" href="#research">Research</a>
-        <a class="lcs-pxlink" href="#inquire">Inquire</a>
+        <a class="lcs-pxlink" href="../#about">About</a>
+        <a class="lcs-pxlink" href="../#work">Work</a>
+        <a class="lcs-pxlink" href="../#design-work">Design</a>
+        <a class="lcs-pxlink" href="../#cool-stuff-work">Cool Stuff</a>
+        <a class="lcs-pxlink" href="../#inquire">Inquire</a>
       </nav>
     </header>
     <div class="site__body">
@@ -444,7 +446,7 @@ S.glitch = { html: `<a class="lcs-glitch" href="../" data-idle="6">LUJAN</a>
 S.links = { html: `<nav class="lcs-nav" aria-label="Main">
   <a class="lcs-pxlink" href="../about/">About</a>
   <a class="lcs-pxlink" href="../work/">Work</a>
-  <a class="lcs-pxlink" href="../research/">Research</a>
+  <a class="lcs-pxlink" href="../#lab">The Lab</a>
   <a class="lcs-inquire" href="../inquire/">
     <span>Inquire</span>
     <svg class="lcs-inquire__arrow" viewBox="0 0 6 5" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h1v1H3zM4 1h1v1H4zM0 2h6v1H0zM4 3h1v1H4zM3 4h1v1H3z"/></svg>
